@@ -1,14 +1,17 @@
+# frozen_string_literal: true
+
 source "https://rubygems.org"
 
-# Declare your gem's dependencies in allinoneaccessibility.gemspec.
-# Bundler will treat runtime dependencies like base dependencies, and
-# development dependencies will be added by default to the :development group.
 gemspec
 
-# Declare any dependencies that are still in development here instead of in
-# your gemspec. These might include edge Rails or gems from your path or
-# Git. Remember to move these dependencies to your gemspec before releasing
-# your gem to rubygems.org.
+gem "minitest", ">= 5.0"
+gem "rake", ">= 13.0"
 
-# To use debugger
-# gem 'debugger'
+# Windows has no zoneinfo files for Active Support's time zones
+gem "tzinfo-data", platforms: %i[windows jruby]
+
+# Test against another Rails version: RAILS_VERSION="~> 7.1" bundle update
+rails_version = ENV.fetch("RAILS_VERSION", ">= 6.1")
+gem "actionpack", rails_version
+gem "actionview", rails_version
+gem "railties", rails_version

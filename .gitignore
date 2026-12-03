@@ -1,8 +1,23 @@
-.bundle/
-log/*.log
-pkg/
-test/dummy/db/*.sqlite3
-test/dummy/db/*.sqlite3-journal
-test/dummy/log/*.log
-test/dummy/tmp/
-test/dummy/.sass-cache
+# Bundler. The gem is tested against several Rails versions (RAILS_VERSION=...),
+# so no lockfile is kept; installed gems stay local.
+/.bundle/
+/vendor/
+/Gemfile.lock
+
+# Built gems (gem build / rake build)
+/pkg/
+*.gem
+
+# Test and temporary files
+/tmp/
+/test/tmp/
+/log/
+
+# Settings page dependencies. settings/ (its build) IS committed: the gem ships it.
+/settings-app/node_modules/
+
+# Editors and OS files
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db

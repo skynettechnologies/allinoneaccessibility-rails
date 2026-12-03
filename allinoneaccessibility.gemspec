@@ -1,24 +1,47 @@
-$:.push File.expand_path("../lib", __FILE__)
+# frozen_string_literal: true
 
-# Maintain your gem's version:
-require "allinoneaccessibility/version"
+require_relative "lib/all_in_one_accessibility/version"
 
-# Describe your gem and declare its dependencies:
-Gem::Specification.new do |s|
-  s.name        = "allinoneaccessibility"
-  s.version     = AllinOneAccessibility::VERSION
-  s.authors     = ["Skynet Technologies USA LLC"]
-  s.email       = ["developer3@skynettechnologies.com"]
-  s.homepage    = "http://www.skynettechnologies.com/all-in-one-accessibility"
-  s.summary     = "Quick Web Accessibility Implementation with All In One Accessibility!"
-  s.description = "All in One Accessibility widget improves Ruby website ADA compliance and browser experience for ADA, WCAG 2.1, Section 508, Australian DDA, European EAA EN 301
-  549, UK Equality Act (EA), Israeli Standard 5568, California Unruh, Ontario AODA, Canada ACA, German BITV, and France RGAA Standards.
-  It uses the accessibility interface which handles UI and design related adjustments. All in One Accessibility app enhances your Ruby website accessibility to people with hearing or vision impairments, motor impaired, color blind, dyslexia, cognitive & learning impairments, seizure and epileptic, and ADHD problems."
+Gem::Specification.new do |spec|
+  # The RubyGems name of the All in One Accessibility gem since 0.0.2 (2023). The code is
+  # in lib/all_in_one_accessibility (module AllInOneAccessibility); lib/allinoneaccessibility.rb
+  # is the entry point Bundler requires.
+  spec.name = "allinoneaccessibility"
+  spec.version = AllInOneAccessibility::VERSION
+  spec.authors = ["Skynet Technologies USA LLC"]
+  spec.email = ["hello@skynettechnologies.com"]
 
-  s.files = Dir["{app,config,db,lib}/**/*", "MIT-LICENSE", "Rakefile", "README.rdoc"]
-  s.test_files = Dir["test/**/*"]
+  spec.summary = "All in One Accessibility® widget for Ruby on Rails: WCAG 2.0, 2.1, 2.2, ADA and EAA compliance."
+  spec.description = <<~DESC
+    Adds the All in One Accessibility® website accessibility widget by Skynet Technologies to a Rails app
+    with one view helper, and serves a settings page (a mountable Rails engine) to enable the widget for
+    your domain and set its color, icon, position and size.
+  DESC
+  spec.homepage = "https://www.skynettechnologies.com/all-in-one-accessibility"
+  spec.license = "MIT"
+  spec.required_ruby_version = ">= 2.7"
 
-  s.add_dependency "rails", "~> 4.0.0"
+  repository = "https://github.com/skynettechnologies/allinoneaccessibility-rails"
+  spec.metadata = {
+    "homepage_uri" => spec.homepage,
+    "source_code_uri" => repository,
+    "changelog_uri" => "#{repository}/blob/main/CHANGELOG.md",
+    "bug_tracker_uri" => "#{repository}/issues",
+    "rubygems_mfa_required" => "true"
+  }
 
-  s.add_development_dependency "sqlite3"
+  spec.files = Dir[
+    "app/**/*",
+    "config/**/*",
+    "lib/**/*",
+    "settings/**/*",
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md"
+  ]
+  spec.require_paths = ["lib"]
+
+  spec.add_dependency "actionpack", ">= 6.1", "< 9"
+  spec.add_dependency "actionview", ">= 6.1", "< 9"
+  spec.add_dependency "railties", ">= 6.1", "< 9"
 end

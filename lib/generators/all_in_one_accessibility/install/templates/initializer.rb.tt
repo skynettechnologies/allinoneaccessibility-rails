@@ -1,0 +1,52 @@
+# frozen_string_literal: true
+
+# All in One Accessibility® widget by Skynet Technologies
+# https://www.skynettechnologies.com/all-in-one-accessibility
+#
+# The widget is added to your pages by <%%= all_in_one_accessibility_tag %> in your
+# layout's <head>. Its color, icon, position and size are managed on the settings
+# page at <%= mount_path %>/ (development and test only, unless you allow it below).
+AllInOneAccessibility.configure do |config|
+  # Your live site's domain. The settings page manages the widget of this domain.
+  # Defaults to the host of Rails.application.routes.default_url_options or
+  # config.action_mailer.default_url_options. localhost and IP addresses can't be used.
+  # config.website_url = "www.example.com"
+
+  # Where the widget is served from and its data kept: :global or :eu (European Union).
+  # config.region = :global
+
+  # When the widget loads:
+  #   :idle   after the page has loaded, when the browser is idle (default)
+  #   :delay  config.delay milliseconds after the page has loaded
+  #   :head   a deferred <script> tag in the <head>, the earliest load
+  # config.load_strategy = :idle
+  # config.delay = 5000
+
+  # Add the widget in this environment. For example, keep it out of your tests:
+  # config.enabled = !Rails.env.test?
+
+  # Keep the widget, and the adjustments a visitor turned on, across Turbo Drive visits.
+  # config.turbo = true
+
+  # License key, sent as the widget script's token (only for plans that use one).
+  # config.license_key = ENV["AIOA_LICENSE_KEY"]
+
+  # The settings page. Default: on in development and test only.
+  # config.settings_page = true
+
+  # Outside development and test, the settings page also needs this block. It runs in
+  # the settings controller; return true to allow the request. For example, a password:
+  #
+  # config.authorize_settings_page do
+  #   password = ENV["AIOA_SETTINGS_PASSWORD"].to_s
+  #   authenticate_or_request_with_http_basic("All in One Accessibility") do |_name, given|
+  #     password.present? && ActiveSupport::SecurityUtils.secure_compare(given, password)
+  #   end
+  # end
+  #
+  # Or your app's own sign-in: let the settings controller inherit from your
+  # ApplicationController, so helpers such as Devise's current_user work.
+  #
+  # config.parent_controller = "ApplicationController"
+  # config.authorize_settings_page { current_user&.admin? }
+end
